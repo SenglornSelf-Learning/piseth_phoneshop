@@ -1,7 +1,6 @@
 package or.example.piseth_phoneshop.repository;
 
-import or.example.piseth_phoneshop.entity.brand.Brand;
+import or.example.piseth_phoneshop.entity.Brand;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface BrandRepository extends JpaRepository<Brand, Integer> {
-}
+public interface BrandRepository extends JpaRepository<Brand, Integer> { }
