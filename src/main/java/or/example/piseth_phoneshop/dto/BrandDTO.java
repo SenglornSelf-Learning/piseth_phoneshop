@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop.DAO;
+package or.example.piseth_phoneshop.dto;
 
 import lombok.*;
 
@@ -6,6 +6,6 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class BrandRequestDAO {
+public class BrandDTO {
     private String brandName;
 }
