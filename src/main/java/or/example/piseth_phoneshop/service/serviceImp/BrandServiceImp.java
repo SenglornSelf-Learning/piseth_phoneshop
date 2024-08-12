@@ -2,6 +2,7 @@ package or.example.piseth_phoneshop.service.serviceImp;
 
 import or.example.piseth_phoneshop.dto.BrandDTO;
 import or.example.piseth_phoneshop.entity.Brand;
+import or.example.piseth_phoneshop.exception.NotFoundException;
 import or.example.piseth_phoneshop.mapper.BrandMapper;
 import or.example.piseth_phoneshop.repository.BrandRepository;
 import or.example.piseth_phoneshop.service.BrandService;
@@ -31,6 +32,6 @@ public class BrandServiceImp implements BrandService {
     public BrandDTO getBrandById(Integer id) {
         return brandRepository.findById(id)
                 .map(brandMapper::brandToBrandDTO)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Brand not found with ID " + id));
+                .orElseThrow(() -> new NotFoundException("Brand not found with a ID " + id));
     }
 }
