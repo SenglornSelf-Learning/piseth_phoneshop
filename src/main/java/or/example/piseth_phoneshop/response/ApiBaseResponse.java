@@ -17,5 +17,4 @@ public class ApiBaseResponse<T> {
     private HttpStatus status;
     private String message;
     private T data;
-
 }
