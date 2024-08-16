@@ -18,4 +18,13 @@ public class GlobalExceptionHandler {
         problemDetail.setProperty("time", LocalDateTime.now());
         return problemDetail;
     }
+
+    @ExceptionHandler(NotHaveDataException.class)
+    @ResponseStatus(HttpStatus.OK)
+    ProblemDetail HandleNotHaveDataException (NotHaveDataException e){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.OK, e.getMessage());
+        problemDetail.setTitle("Not Have Data!!!");
+        problemDetail.setProperty("time", LocalDateTime.now());
+        return problemDetail;
+    }
 }
