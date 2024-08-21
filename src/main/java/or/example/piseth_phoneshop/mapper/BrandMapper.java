@@ -14,8 +14,6 @@ public interface BrandMapper {
     BrandMapper INSTANCE = Mappers.getMapper(BrandMapper.class);
     Brand brandToBrandRequest(BrandRequest brandRequest);
     BrandDTO brandToBrandDTO(Brand brand);
-
-    List<BrandDTO> brandToBrandDTOs (List<Brand> brand);
-    void update (BrandDTO brandDTO, @MappingTarget Brand brand);            // for update mapping
-
+    List<BrandDTO> listBrandToBrandDTOs(List<Brand> brand);
+    void updateBrandToBrandRequest(BrandRequest brandRequest, @MappingTarget Brand brand);
 }

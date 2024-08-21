@@ -21,15 +21,6 @@ public class BrandController {
         this.brandService = brandService;
     }
 
-//    @PostMapping("/create")
-//    @Operation(summary = "create a new brand")
-//    public ResponseEntity<?> createBrand(@RequestBody BrandDTO brandDAO ){
-//        Brand brand = new Brand();
-//        brand.setBrandName(brandDAO.getBrandName());
-//        brandService.createBrand(brand);
-//        return new ResponseEntity<>(HttpStatus.OK);
-//    }
-
     @PostMapping("/create")
     @Operation(summary = "create a new brand with brand request")
     public ResponseEntity<?> createBrand(@RequestBody BrandRequest brandRequest){
@@ -68,4 +59,30 @@ public class BrandController {
                 .build();
         return ResponseEntity.ok(response);
     }
+
+    @PutMapping("/update/{id}")
+    @Operation(summary = "Update new brand")
+    public ResponseEntity<?> updateBrand(@PathVariable Integer id, @RequestBody BrandRequest brandRequest){
+        BrandDTO dataBrandDTO = brandService.updateBrand(id,brandRequest);
+        ApiBaseResponse<BrandDTO> response = ApiBaseResponse.<BrandDTO>builder()
+                .time(LocalDateTime.now())
+                .message("Successful update new brand!!")
+                .status(HttpStatus.OK)
+                .data(dataBrandDTO)
+                .build();
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<?> deleteBrand(@PathVariable Integer id){
+        BrandDTO dataBrandDTO = brandService.deleteBrand(id);
+        ApiBaseResponse<BrandDTO> response = ApiBaseResponse.<BrandDTO>builder()
+                .time(LocalDateTime.now())
+                .message("Successful delete brand!!")
+                .status(HttpStatus.OK)
+                .data(dataBrandDTO)
+                .build();
+        return ResponseEntity.ok(response);
+    }
+
 }

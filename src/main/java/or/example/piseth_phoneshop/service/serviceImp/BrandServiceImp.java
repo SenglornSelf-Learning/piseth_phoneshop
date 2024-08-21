@@ -2,6 +2,7 @@ package or.example.piseth_phoneshop.service.serviceImp;
 
 import or.example.piseth_phoneshop.dto.BrandDTO;
 import or.example.piseth_phoneshop.entity.Brand;
+import or.example.piseth_phoneshop.exception.InternalException;
 import or.example.piseth_phoneshop.exception.NotFoundException;
 import or.example.piseth_phoneshop.exception.NotHaveDataException;
 import or.example.piseth_phoneshop.mapper.BrandMapper;
@@ -22,11 +23,12 @@ public class BrandServiceImp implements BrandService {
         this.brandRepository = brandRepository;
         this.brandMapper = brandMapper;
     }
-
-
     @Override
-    public void createBrand(Brand brand) {
-        brandRepository.save(brand);
+    public BrandDTO insertBrand(BrandRequest brandRequest) {
+        Brand brand = brandMapper.brandToBrandRequest(brandRequest);
+        Brand insertBrand = brandRepository.save(brand);
+
+        return brandMapper.brandToBrandDTO(insertBrand);
     }
 
     @Override
@@ -37,7 +39,7 @@ public class BrandServiceImp implements BrandService {
             throw new NotHaveDataException("No brands found in the database.");
         }
 
-        List<BrandDTO> brandDTOs = brandMapper.brandToBrandDTOs(brands);
+        List<BrandDTO> brandDTOs = brandMapper.listBrandToBrandDTOs(brands);
         return brandDTOs;
     }
 
@@ -48,11 +50,26 @@ public class BrandServiceImp implements BrandService {
                 .orElseThrow(() -> new NotFoundException("Brand not found with a ID " + id));
     }
 
-    @Override
-    public BrandDTO insertBrand(BrandRequest brandRequest) {
-        Brand brand = brandMapper.brandToBrandRequest(brandRequest);
-        Brand insertBrand = brandRepository.save(brand);
+    public BrandDTO updateBrand(Integer id, BrandRequest brandRequest) {
+        Brand brand = brandRepository.findById(id)
+                .orElseThrow(() -> new InternalException("Brand not found with ID " + id));
 
-        return brandMapper.brandToBrandDTO(insertBrand);
+        // Use the mapper to update the brand entity with values from the brand request.
+        brandMapper.updateBrandToBrandRequest(brandRequest, brand);
+
+        // Save the updated brand entity.
+        Brand updatedBrand = brandRepository.save(brand);
+
+        // Convert the updated brand entity to a DTO.
+        return brandMapper.brandToBrandDTO(updatedBrand);
+    }
+
+    @Override
+    public BrandDTO deleteBrand(Integer id) {
+        Brand brand = brandRepository.findById(id)
+                .orElseThrow(() -> new InternalException("Brand not found with ID " + id));
+        BrandDTO brandDTO = brandMapper.brandToBrandDTO(brand);
+        brandRepository.deleteById(id);
+        return brandDTO;
     }
 }

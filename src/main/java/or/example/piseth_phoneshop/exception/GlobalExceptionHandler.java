@@ -1,6 +1,8 @@
 package or.example.piseth_phoneshop.exception;
 
+import org.apache.commons.lang3.builder.EqualsExclude;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -27,4 +29,14 @@ public class GlobalExceptionHandler {
         problemDetail.setProperty("time", LocalDateTime.now());
         return problemDetail;
     }
+
+    @ExceptionHandler(InternalException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    ProblemDetail HandleInternalException (InternalException e){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        problemDetail.setTitle("Not Data Match!!!");
+        problemDetail.setProperty("time", LocalDateTime.now());
+        return problemDetail;
+    }
+
 }
