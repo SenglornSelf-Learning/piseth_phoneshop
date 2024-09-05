@@ -1,9 +1,7 @@
 package or.example.piseth_phoneshop.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import or.example.piseth_phoneshop.entity.Brand;
 import or.example.piseth_phoneshop.dto.BrandDTO;
-import or.example.piseth_phoneshop.exception.NotHaveDataException;
 import or.example.piseth_phoneshop.request.BrandRequest;
 import or.example.piseth_phoneshop.response.ApiBaseResponse;
 import or.example.piseth_phoneshop.service.BrandService;
@@ -63,8 +61,9 @@ public class BrandController {
     }
 
     @GetMapping("/filter")
-    public ResponseEntity<ApiBaseResponse<List<BrandDTO>>> filterBrandByName(@RequestParam("name") String name) {
-        List<BrandDTO> filteredBrandDTO = brandService.findBrandByName(name);
+    @Operation(summary = "Filter Brand by name")
+    public ResponseEntity<ApiBaseResponse<List<BrandDTO>>> filterBrandByName(@RequestParam("brandName") String brandName) {
+        List<BrandDTO> filteredBrandDTO = brandService.findBrandByName(brandName);
         ApiBaseResponse<List<BrandDTO>> response = ApiBaseResponse.<List<BrandDTO>>builder()
                 .time(LocalDateTime.now())
                 .message("Successful filtered Brands by name")
@@ -98,5 +97,4 @@ public class BrandController {
                 .build();
         return ResponseEntity.ok(response);
     }
-
 }
