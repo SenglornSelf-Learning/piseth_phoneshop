@@ -23,6 +23,7 @@ public class BrandServiceImp implements BrandService {
         this.brandRepository = brandRepository;
         this.brandMapper = brandMapper;
     }
+
     @Override
     public BrandDTO insertBrand(BrandRequest brandRequest) {
         Brand brand = brandMapper.brandToBrandRequest(brandRequest);
@@ -35,7 +36,7 @@ public class BrandServiceImp implements BrandService {
     public List<BrandDTO> getAllBrand() {
         List<Brand> brands = brandRepository.findAll();
 
-        if (brands.isEmpty()){
+        if (brands.isEmpty()) {
             throw new NotHaveDataException("No brands found in the database.");
         }
 
@@ -43,6 +44,14 @@ public class BrandServiceImp implements BrandService {
         return brandDTOs;
     }
 
+    @Override
+    public List<BrandDTO> findBrandByName(String brandName) {
+        List<Brand> brands = brandRepository.findByBrandNameContainingIgnoreCase(brandName);
+        if (brands.isEmpty()) {
+            throw new NotHaveDataException("No brands found with the name: " + brandName);
+        }
+        return brandMapper.listBrandToBrandDTOs(brands);
+    }
     @Override
     public BrandDTO getBrandById(Integer id) {
         return brandRepository.findById(id)

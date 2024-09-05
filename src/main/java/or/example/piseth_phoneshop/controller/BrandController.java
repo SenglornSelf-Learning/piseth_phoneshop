@@ -3,6 +3,7 @@ package or.example.piseth_phoneshop.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import or.example.piseth_phoneshop.entity.Brand;
 import or.example.piseth_phoneshop.dto.BrandDTO;
+import or.example.piseth_phoneshop.exception.NotHaveDataException;
 import or.example.piseth_phoneshop.request.BrandRequest;
 import or.example.piseth_phoneshop.response.ApiBaseResponse;
 import or.example.piseth_phoneshop.service.BrandService;
@@ -14,16 +15,17 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
-@RequestMapping("/brands")
+@RequestMapping("/api/v1/brand")
 public class BrandController {
     private final BrandService brandService;
+
     public BrandController(BrandService brandService) {
         this.brandService = brandService;
     }
 
     @PostMapping("/create")
     @Operation(summary = "create a new brand with brand request")
-    public ResponseEntity<?> createBrand(@RequestBody BrandRequest brandRequest){
+    public ResponseEntity<?> createBrand(@RequestBody BrandRequest brandRequest) {
         BrandDTO dataBrandDTO = brandService.insertBrand(brandRequest);
         ApiBaseResponse<BrandDTO> response = ApiBaseResponse.<BrandDTO>builder()
                 .time(LocalDateTime.now())
@@ -36,7 +38,7 @@ public class BrandController {
 
     @GetMapping("/list")
     @Operation(summary = "Get all Brands")
-    public ResponseEntity<?> getAllBrand(){
+    public ResponseEntity<?> getAllBrand() {
         List<BrandDTO> dataBrandDTO = brandService.getAllBrand();
         ApiBaseResponse<List<BrandDTO>> response = ApiBaseResponse.<List<BrandDTO>>builder()
                 .time(LocalDateTime.now())
@@ -49,7 +51,7 @@ public class BrandController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get Brand by ID")
-    public ResponseEntity<?> getBrandByID(@PathVariable Integer id){
+    public ResponseEntity<?> getBrandByID(@PathVariable Integer id) {
         BrandDTO dataBrandDTO = brandService.getBrandById(id);
         ApiBaseResponse<BrandDTO> response = ApiBaseResponse.<BrandDTO>builder()
                 .time(LocalDateTime.now())
@@ -60,10 +62,22 @@ public class BrandController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/filter")
+    public ResponseEntity<ApiBaseResponse<List<BrandDTO>>> filterBrandByName(@RequestParam("name") String name) {
+        List<BrandDTO> filteredBrandDTO = brandService.findBrandByName(name);
+        ApiBaseResponse<List<BrandDTO>> response = ApiBaseResponse.<List<BrandDTO>>builder()
+                .time(LocalDateTime.now())
+                .message("Successful filtered Brands by name")
+                .status(HttpStatus.OK)
+                .data(filteredBrandDTO)
+                .build();
+        return ResponseEntity.ok(response);
+    }
+
     @PutMapping("/update/{id}")
     @Operation(summary = "Update new brand")
-    public ResponseEntity<?> updateBrand(@PathVariable Integer id, @RequestBody BrandRequest brandRequest){
-        BrandDTO dataBrandDTO = brandService.updateBrand(id,brandRequest);
+    public ResponseEntity<?> updateBrand(@PathVariable Integer id, @RequestBody BrandRequest brandRequest) {
+        BrandDTO dataBrandDTO = brandService.updateBrand(id, brandRequest);
         ApiBaseResponse<BrandDTO> response = ApiBaseResponse.<BrandDTO>builder()
                 .time(LocalDateTime.now())
                 .message("Successful update new brand!!")
@@ -73,8 +87,8 @@ public class BrandController {
         return ResponseEntity.ok(response);
     }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<?> deleteBrand(@PathVariable Integer id){
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteBrand(@PathVariable Integer id) {
         BrandDTO dataBrandDTO = brandService.deleteBrand(id);
         ApiBaseResponse<BrandDTO> response = ApiBaseResponse.<BrandDTO>builder()
                 .time(LocalDateTime.now())
