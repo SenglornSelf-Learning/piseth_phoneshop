@@ -60,8 +60,9 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
-			<scope>runtime</scope>
+			<version>3.3.0</version>
 		</dependency>
+
 	</dependencies>
 
 	<build>

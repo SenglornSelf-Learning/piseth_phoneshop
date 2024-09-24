@@ -9,4 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class BrandRequest {
     private String brandName;
+    private String description;
+
 }

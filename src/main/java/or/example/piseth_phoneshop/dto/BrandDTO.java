@@ -7,6 +7,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class BrandDTO {
-    private Integer brandId;
     private String brandName;
+    private String description;
 }

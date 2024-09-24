@@ -2,9 +2,11 @@ package or.example.piseth_phoneshop.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import or.example.piseth_phoneshop.dto.BrandDTO;
+import or.example.piseth_phoneshop.entity.Brand;
 import or.example.piseth_phoneshop.request.BrandRequest;
 import or.example.piseth_phoneshop.response.ApiBaseResponse;
 import or.example.piseth_phoneshop.service.BrandService;
+import org.apache.coyote.BadRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -69,6 +71,21 @@ public class BrandController {
                 .message("Successful filtered Brands by name")
                 .status(HttpStatus.OK)
                 .data(filteredBrandDTO)
+                .build();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/search")
+    @Operation(summary = "Dynamic brands search")
+    public ResponseEntity<ApiBaseResponse<List<BrandDTO>>> searchProducts(
+            @RequestParam(required = false) String brandName,
+            @RequestParam(required = false) String description) throws BadRequestException {
+        List<BrandDTO> brand = brandService.searchBrands(brandName, description);
+        ApiBaseResponse<List<BrandDTO>> response = ApiBaseResponse.<List<BrandDTO>>builder()
+                .time(LocalDateTime.now())
+                .message("Successful filtered!!!")
+                .status(HttpStatus.OK)
+                .data(brand)
                 .build();
         return ResponseEntity.ok(response);
     }
