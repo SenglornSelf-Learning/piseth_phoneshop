@@ -1,17 +1,16 @@
-package or.example.piseth_phoneshop.service.serviceImp;
+package piseth_phoneshop.service.serviceImp;
 
-import or.example.piseth_phoneshop.dto.BrandDTO;
-import or.example.piseth_phoneshop.entity.Brand;
-import or.example.piseth_phoneshop.exception.BadRequestExceptions;
-import or.example.piseth_phoneshop.exception.InternalException;
-import or.example.piseth_phoneshop.exception.NotFoundException;
-import or.example.piseth_phoneshop.exception.NotHaveDataException;
-import or.example.piseth_phoneshop.mapper.BrandMapper;
-import or.example.piseth_phoneshop.repository.BrandRepository;
-import or.example.piseth_phoneshop.request.BrandRequest;
-import or.example.piseth_phoneshop.service.BrandService;
-import or.example.piseth_phoneshop.specification.BrandSpecification;
-import org.apache.coyote.BadRequestException;
+import piseth_phoneshop.dto.BrandDTO;
+import piseth_phoneshop.entity.Brand;
+import piseth_phoneshop.exception.BadRequestExceptions;
+import piseth_phoneshop.exception.InternalException;
+import piseth_phoneshop.exception.NotFoundException;
+import piseth_phoneshop.exception.NotHaveDataException;
+import piseth_phoneshop.mapper.BrandMapper;
+import piseth_phoneshop.repository.BrandRepository;
+import piseth_phoneshop.request.BrandRequest;
+import piseth_phoneshop.service.BrandService;
+import piseth_phoneshop.specification.BrandSpecification;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop.dto;
+package piseth_phoneshop.dto;
 
 import lombok.*;
 

@@ -1,11 +1,10 @@
-package or.example.piseth_phoneshop.controller;
+package piseth_phoneshop.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import or.example.piseth_phoneshop.dto.BrandDTO;
-import or.example.piseth_phoneshop.entity.Brand;
-import or.example.piseth_phoneshop.request.BrandRequest;
-import or.example.piseth_phoneshop.response.ApiBaseResponse;
-import or.example.piseth_phoneshop.service.BrandService;
+import piseth_phoneshop.dto.BrandDTO;
+import piseth_phoneshop.request.BrandRequest;
+import piseth_phoneshop.response.ApiBaseResponse;
+import piseth_phoneshop.service.BrandService;
 import org.apache.coyote.BadRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

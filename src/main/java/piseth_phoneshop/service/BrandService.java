@@ -1,8 +1,7 @@
-package or.example.piseth_phoneshop.service;
+package piseth_phoneshop.service;
 
-import or.example.piseth_phoneshop.dto.BrandDTO;
-import or.example.piseth_phoneshop.request.BrandRequest;
-import org.apache.coyote.BadRequestException;
+import piseth_phoneshop.dto.BrandDTO;
+import piseth_phoneshop.request.BrandRequest;
 
 import java.util.List;
 

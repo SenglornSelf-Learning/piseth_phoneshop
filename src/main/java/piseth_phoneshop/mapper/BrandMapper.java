@@ -1,8 +1,8 @@
-package or.example.piseth_phoneshop.mapper;
+package piseth_phoneshop.mapper;
 
-import or.example.piseth_phoneshop.dto.BrandDTO;
-import or.example.piseth_phoneshop.entity.Brand;
-import or.example.piseth_phoneshop.request.BrandRequest;
+import piseth_phoneshop.dto.BrandDTO;
+import piseth_phoneshop.entity.Brand;
+import piseth_phoneshop.request.BrandRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.factory.Mappers;

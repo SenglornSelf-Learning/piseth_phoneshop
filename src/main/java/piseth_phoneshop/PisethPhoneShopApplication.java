@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop;
+package piseth_phoneshop;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

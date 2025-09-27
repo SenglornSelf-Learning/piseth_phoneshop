@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop.entity;
+package piseth_phoneshop.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

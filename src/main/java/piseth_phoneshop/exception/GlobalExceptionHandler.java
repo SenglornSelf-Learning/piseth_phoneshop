@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop.exception;
+package piseth_phoneshop.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

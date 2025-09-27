@@ -1,6 +1,6 @@
-package or.example.piseth_phoneshop.specification;
+package piseth_phoneshop.specification;
 
-import or.example.piseth_phoneshop.entity.Brand;
+import piseth_phoneshop.entity.Brand;
 import org.springframework.data.jpa.domain.Specification;
 
 public class BrandSpecification {

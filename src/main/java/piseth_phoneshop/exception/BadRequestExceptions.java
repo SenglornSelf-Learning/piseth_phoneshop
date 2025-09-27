@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop.exception;
+package piseth_phoneshop.exception;
 
 public class BadRequestExceptions extends RuntimeException {
 

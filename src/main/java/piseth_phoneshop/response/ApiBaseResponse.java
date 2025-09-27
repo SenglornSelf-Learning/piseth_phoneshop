@@ -1,4 +1,4 @@
-package or.example.piseth_phoneshop.response;
+package piseth_phoneshop.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
